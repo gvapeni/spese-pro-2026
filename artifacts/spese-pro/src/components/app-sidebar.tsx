@@ -1,7 +1,6 @@
 import { 
   LayoutDashboard, 
-  FileSpreadsheet, 
-  FileText, 
+  FileDown,
   Trash2, 
   WalletCards,
   BarChart3
@@ -31,7 +30,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { exportToExcel, exportToPDF } from "@/lib/export-utils";
+import { exportToCSV } from "@/lib/export-utils";
 import { useExpenses } from "@/hooks/use-expenses";
 import { CsvImporterTrigger } from "@/components/csv-importer";
 
@@ -41,7 +40,7 @@ export function AppSidebar() {
   const clearExpenses = useClearAllExpenses();
   const { toast } = useToast();
 
-  const handleExportExcel = (e: React.MouseEvent) => {
+  const handleExportCSV = (e: React.MouseEvent) => {
     e.preventDefault();
     if (expenses.length === 0) {
       toast({
@@ -51,27 +50,10 @@ export function AppSidebar() {
       });
       return;
     }
-    exportToExcel(expenses);
+    exportToCSV(expenses);
     toast({
       title: "Esportazione completata",
-      description: "Il file Excel è stato scaricato.",
-    });
-  };
-
-  const handleExportPDF = (e: React.MouseEvent) => {
-    e.preventDefault();
-    if (expenses.length === 0) {
-      toast({
-        title: "Nessun dato",
-        description: "Non ci sono spese da esportare.",
-        variant: "destructive"
-      });
-      return;
-    }
-    exportToPDF(expenses);
-    toast({
-      title: "Esportazione completata",
-      description: "Il file PDF è stato scaricato.",
+      description: "Il file CSV è stato scaricato.",
     });
   };
 
@@ -149,20 +131,11 @@ export function AppSidebar() {
             <SidebarMenu className="gap-1.5">
               <SidebarMenuItem>
                 <SidebarMenuButton 
-                  onClick={handleExportExcel}
+                  onClick={handleExportCSV}
                   className="rounded-lg h-11 px-3 transition-all hover:bg-secondary/60 text-sidebar-foreground cursor-pointer"
                 >
-                  <FileSpreadsheet className="h-5 w-5 text-emerald-600" />
-                  <span>Esporta Excel</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton 
-                  onClick={handleExportPDF}
-                  className="rounded-lg h-11 px-3 transition-all hover:bg-secondary/60 text-sidebar-foreground cursor-pointer"
-                >
-                  <FileText className="h-5 w-5 text-rose-600" />
-                  <span>Esporta PDF</span>
+                  <FileDown className="h-5 w-5 text-emerald-600" />
+                  <span>Esporta CSV</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
