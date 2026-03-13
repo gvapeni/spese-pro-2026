@@ -106,6 +106,22 @@ export function useClearAllExpenses() {
   });
 }
 
+export function useUpdateExpense() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (updated: Expense) => {
+      const expenses = getExpensesFromStorage();
+      const next = expenses.map(e => e.id === updated.id ? updated : e);
+      next.sort((a, b) => b.data - a.data);
+      saveExpensesToStorage(next);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: EXPENSES_QUERY_KEY });
+    },
+  });
+}
+
 export function useImportExpenses() {
   const queryClient = useQueryClient();
   
