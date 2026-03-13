@@ -33,6 +33,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { exportToExcel, exportToPDF } from "@/lib/export-utils";
 import { useExpenses } from "@/hooks/use-expenses";
+import { CsvImporterTrigger } from "@/components/csv-importer";
 
 export function AppSidebar() {
   const [location] = useLocation();
@@ -126,6 +127,17 @@ export function AppSidebar() {
                     <span>Statistiche</span>
                   </Link>
                 </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup className="mt-6">
+          <SidebarGroupLabel className="px-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Importazione</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu className="gap-1.5">
+              <SidebarMenuItem>
+                <CsvImporterTrigger />
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>
