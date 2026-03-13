@@ -6,13 +6,14 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 
 import NotFound from "@/pages/not-found";
 import Dashboard from "@/pages/dashboard";
+import Statistiche from "@/pages/statistiche";
 import { AppSidebar } from "@/components/app-sidebar";
 import { Menu } from "lucide-react";
 
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      refetchOnWindowFocus: false, // Local storage doesn't change from background
+      refetchOnWindowFocus: false,
       staleTime: Infinity,
     }
   }
@@ -22,6 +23,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Dashboard} />
+      <Route path="/statistiche" component={Statistiche} />
       <Route component={NotFound} />
     </Switch>
   );

@@ -4,7 +4,7 @@ import {
   FileText, 
   Trash2, 
   WalletCards,
-  Upload
+  BarChart3
 } from "lucide-react";
 import {
   Sidebar,
@@ -112,6 +112,18 @@ export function AppSidebar() {
                   <Link href="/">
                     <LayoutDashboard className="h-5 w-5" />
                     <span>Dashboard</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton 
+                  asChild 
+                  isActive={location === "/statistiche"} 
+                  className="rounded-lg h-11 px-3 transition-all hover:bg-secondary/60 data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-semibold"
+                >
+                  <Link href="/statistiche">
+                    <BarChart3 className="h-5 w-5" />
+                    <span>Statistiche</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
