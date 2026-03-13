@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "SpesePro 2026"
+version = "1.0.0"
+id = "artifacts/spese-pro"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 24542
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/spese-pro run dev"
+
+[services.env]
+PORT = "24542"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/spese-pro", "run", "build"]
+publicDir = "artifacts/spese-pro/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"

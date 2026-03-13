@@ -1,0 +1,18 @@
+packages:
+  "framer-motion": "Smooth entry animations and interactive transitions for cards and list items"
+  "date-fns": "For elegant date manipulation and formatting (Italian locale)"
+  "react-hook-form": "Robust form state management"
+  "@hookform/resolvers": "Zod validation integration for forms"
+  "xlsx": "Excel document generation for exporting expenses"
+  "jspdf": "PDF document generation for exporting expenses"
+  "jspdf-autotable": "Table plugin for jsPDF to render expense lists"
+  "papaparse": "Robust CSV parsing for importing expenses"
+  "@types/papaparse": "TypeScript definitions for PapaParse"
+  "uuid": "Generating unique IDs for new expenses"
+
+images: []
+
+notes:
+  - "No backend API needed. All data is persisted to localStorage under the key 'speseData'."
+  - "App is a single page dashboard, but follows standard routing setup for future extensibility."
+  - "Uses TanStack Query to manage the localStorage data as if it were a remote cache, ensuring reactive updates."
