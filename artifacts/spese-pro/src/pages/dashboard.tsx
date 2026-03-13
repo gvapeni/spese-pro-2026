@@ -1,16 +1,10 @@
-import { 
-  ArrowDownCircle, 
-  ShoppingCart,
-  BarChart3,
-} from "lucide-react";
-import { Link } from "wouter";
+import { ArrowDownCircle, ShoppingCart } from "lucide-react";
 
 import { useExpenses } from "@/hooks/use-expenses";
 import { formatCurrency } from "@/lib/types";
 import { KpiCard } from "@/components/kpi-card";
 import { ExpenseForm } from "@/components/expense-form";
 import { ExpenseTable } from "@/components/expense-table";
-import { Button } from "@/components/ui/button";
 
 export default function Dashboard() {
   const { data: expenses, isLoading } = useExpenses();
@@ -34,16 +28,6 @@ export default function Dashboard() {
 
   return (
     <div className="p-4 sm:p-6 lg:p-10 max-w-[1600px] mx-auto space-y-8 pb-24">
-      {/* Header with stats button only */}
-      <div className="flex justify-end">
-        <Link href="/statistiche">
-          <Button variant="outline" className="h-10 px-4 rounded-xl border-border/80 font-semibold gap-2 hover:bg-primary/5 hover:border-primary/40 transition-all">
-            <BarChart3 className="h-4 w-4 text-primary" />
-            Statistiche
-          </Button>
-        </Link>
-      </div>
-
       {/* KPI Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <KpiCard
